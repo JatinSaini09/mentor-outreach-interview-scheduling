@@ -1,0 +1,2075 @@
+{
+  "name": "Sheet-driven Mentor Booking (book + update sheet + emails) copy 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        144
+      ],
+      "id": "374f6ed2-4a9a-4266-94a5-73c6d6023482",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "715qiaDmdxKv7eB4",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json['Candidate Email'] }}",
+        "subject": "=Confirm Your Details/ Interview Slot for the {{ $('Google Sheets Trigger').item.json.Designation }} Role at Masai!",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background:#f5f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f5f5f7; padding:30px 0;\">\n<tr>\n<td align=\"center\">\n\n<!-- MAIN CONTAINER -->\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff; border-radius:16px; padding:0;\">\n\n<!-- HEADER -->\n<tr>\n<td style=\"background:#C1121F; padding:25px 20px; text-align:center; color:white; font-size:24px; font-weight:bold; border-radius:16px 16px 0 0;\">\n  Masai School Opportunity\n</td>\n</tr>\n\n<!-- CONTENT -->\n<tr>\n<td style=\"padding:30px; color:#333333; font-size:15px; line-height:1.6;\">\n\n  <p style=\"font-size:18px; color:#C1121F; font-weight:bold; margin:0 0 10px;\">\n    Dear {{ $('Google Sheets Trigger').item.json['Candidate Name'] }},\n  </p>\n\n  <p>We’re thrilled that you’ve applied for the <strong>{{ $('Google Sheets Trigger').item.json.Designation }}</strong> role at Masai School!</p>\n\n  <p>We’d like to move forward and schedule a convenient time for your next step.</p>\n\n  <!-- HIGHLIGHT BOX -->\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#FFECEC; border-left:6px solid #C1121F; border-radius:8px; margin:25px 0;\">\n    <tr>\n      <td style=\"padding:15px 20px; font-size:14px; color:#333333;\">\n        Click the button below to confirm your interest and select your preferred time slot:\n      </td>\n    </tr>\n  </table>\n\n  <!-- BUTTON (GMAIL SAFE) -->\n  <div style=\"text-align:center; margin:30px 0;\">\n    <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSewVkmLHyts_C3qNv675qoA4_FuS-wtP-qU0Nncgsnf2tC-NQ/viewform\"\n       style=\"background:#000000; color:#ffffff; text-decoration:none; padding:14px 28px; font-weight:bold; border-radius:8px; display:inline-block; font-size:15px;\">\n      Confirm Your Slot for the Interview\n    </a>\n  </div>\n\n  <p>If you’re unable to attend or no longer interested, you can ignore this email or update your status.</p>\n\n  <p>Looking forward to connecting with you!<br><strong>— The Masai Team</strong></p>\n\n</td>\n</tr>\n\n<!-- FOOTER -->\n<tr>\n<td style=\"text-align:center; padding:25px; font-size:12px; color:#777;\">\n  Masai School<br>\n  <a href=\"https://masaischool.com\" style=\"color:#C1121F; text-decoration:none;\">www.masaischool.com</a><br><br>\n  © 2025 Masai School. All rights reserved.\n</td>\n</tr>\n\n</table>\n<!-- END MAIN CONTAINER -->\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -416,
+        48
+      ],
+      "id": "3449b818-5e7d-4b3f-b67b-f767dbbb4e34",
+      "name": "Send a message",
+      "webhookId": "39a36d50-5404-47d2-836d-eb4dd5f2c39e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "F5OjTx5Bwd3QrUoI",
+          "name": "Gmail account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "43d8be63-96de-49c4-8155-8c5e291fe368",
+              "leftValue": "={{ $json.QC }}",
+              "rightValue": "SENT",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        48
+      ],
+      "id": "55caab86-678a-4dfb-b50b-46843d8d89ed",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "51e8375d-190f-4d56-b6fc-564f91ddb3eb",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Selected",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -864,
+        144
+      ],
+      "id": "5386f851-cdeb-4c54-879b-532b9fd7cdd3",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Candidate Email": "={{ $('Google Sheets Trigger').item.json['Candidate Email'] }}",
+            "QC": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "Candidate Email"
+          ],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Name",
+              "displayName": "Candidate Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Email",
+              "displayName": "Candidate Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Candidate Phone",
+              "displayName": "Candidate Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate LinkedIn",
+              "displayName": "Candidate LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Designation",
+              "displayName": "Designation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Domain",
+              "displayName": "Candidate Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Institute to be mapped",
+              "displayName": "Institute to be mapped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video",
+              "displayName": "Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Reviewer",
+              "displayName": "Video Reviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Status",
+              "displayName": "Video Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Date",
+              "displayName": "Interview Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Time",
+              "displayName": "Interview Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intreivewer",
+              "displayName": "Intreivewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intreivewer Email",
+              "displayName": "Intreivewer Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Status",
+              "displayName": "Interview Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer/Ops Comments",
+              "displayName": "Interviewer/Ops Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intial Email",
+              "displayName": "Intial Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 1",
+              "displayName": "Veido Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 2",
+              "displayName": "Veido Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Email",
+              "displayName": "Interview Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Onbaording Email",
+              "displayName": "Onbaording Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Honororium",
+              "displayName": "Honororium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Rejection Email",
+              "displayName": "Rejection Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 1",
+              "displayName": "IM Email 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 2",
+              "displayName": "IM Email 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "QC",
+              "displayName": "QC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -192,
+        48
+      ],
+      "id": "2de33b6b-1153-4460-b5ce-9ccb747afdda",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ueXp2MHJWLM8sSb2",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Candidate Email'] }}",
+        "subject": "Appreciation for Your Interest in Joining Masai.",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background:#f5f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f5f5f7; padding:30px 0;\">\n<tr>\n<td align=\"center\">\n\n<!-- MAIN CONTAINER -->\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff; border-radius:16px; padding:0;\">\n\n<!-- HEADER -->\n<tr>\n<td style=\"background:#C1121F; padding:25px 20px; text-align:center; color:white; font-size:24px; font-weight:bold; border-radius:16px 16px 0 0;\">\n  Masai School Update\n</td>\n</tr>\n\n<!-- CONTENT -->\n<tr>\n<td style=\"padding:30px; color:#333333; font-size:15px; line-height:1.6;\">\n\n  <p style=\"font-size:18px; color:#C1121F; font-weight:bold; margin:0 0 10px;\">\n    Dear {{ $('Google Sheets Trigger').item.json['Candidate Name'] }},\n  </p>\n\n  <p>Thank you for applying for the <strong>{{ $('Google Sheets Trigger').item.json.Designation }}</strong> role at Masai School.</p>\n\n  <p>We truly appreciate the time and effort you invested in the process. After carefully reviewing your application, we regret to inform you that we will not be moving forward with your profile at this time.</p>\n\n  <p>This decision was not easy, as we received applications from many talented individuals. While we’re unable to proceed right now, we encourage you to apply again in the future if you find a role that matches your skills and interests.</p>\n\n  <p>We genuinely wish you the very best in your career journey ahead.<br>\n  <strong>— The Masai Team</strong></p>\n\n</td>\n</tr>\n\n<!-- FOOTER -->\n<tr>\n<td style=\"text-align:center; padding:25px; font-size:12px; color:#777;\">\n  Masai School<br>\n  <a href=\"https://masaischool.com\" style=\"color:#C1121F; text-decoration:none;\">www.masaischool.com</a><br><br>\n  © 2025 Masai School. All rights reserved.\n</td>\n</tr>\n\n</table>\n<!-- END MAIN CONTAINER -->\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        240
+      ],
+      "id": "1de35db7-17fa-4ba8-bfa5-6b4ec484bf79",
+      "name": "Send a message1",
+      "webhookId": "0854a11f-cd57-4601-8cc0-26139fb82c5c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "F5OjTx5Bwd3QrUoI",
+          "name": "Gmail account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e8ee68d4-9ad3-407b-bea8-e924f57173ba",
+              "leftValue": "={{ $json.QC }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        240
+      ],
+      "id": "f611824c-81d7-4ab8-9cc6-868e03c1d3d8",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Candidate Email": "={{ $('Google Sheets Trigger').item.json['Candidate Email'] }}",
+            "QC": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "Candidate Email"
+          ],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Name",
+              "displayName": "Candidate Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Email",
+              "displayName": "Candidate Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Candidate Phone",
+              "displayName": "Candidate Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate LinkedIn",
+              "displayName": "Candidate LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Designation",
+              "displayName": "Designation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Domain",
+              "displayName": "Candidate Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Institute to be mapped",
+              "displayName": "Institute to be mapped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video",
+              "displayName": "Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Reviewer",
+              "displayName": "Video Reviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Status",
+              "displayName": "Video Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Date",
+              "displayName": "Interview Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Time",
+              "displayName": "Interview Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intreivewer",
+              "displayName": "Intreivewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intreivewer Email",
+              "displayName": "Intreivewer Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Status",
+              "displayName": "Interview Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer/Ops Comments",
+              "displayName": "Interviewer/Ops Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intial Email",
+              "displayName": "Intial Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 1",
+              "displayName": "Veido Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 2",
+              "displayName": "Veido Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Email",
+              "displayName": "Interview Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Onbaording Email",
+              "displayName": "Onbaording Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Honororium",
+              "displayName": "Honororium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Rejection Email",
+              "displayName": "Rejection Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 1",
+              "displayName": "IM Email 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 2",
+              "displayName": "IM Email 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "QC",
+              "displayName": "QC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -192,
+        240
+      ],
+      "id": "de1c186d-c788-4d7c-8ee0-a7457a20956e",
+      "name": "Append or update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ueXp2MHJWLM8sSb2",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "sheetId": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+        "range": "A:AE",
+        "options": {}
+      },
+      "id": "c60ee357-b5d2-4401-826b-d62d63f6d813",
+      "name": "Get Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        656
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ueXp2MHJWLM8sSb2",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json[\"available\"] }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "fd2c7665-efdd-40cd-9dd0-d7d83643e8fa",
+      "name": "IF Available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        480,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "range": "",
+        "keyRow": 1,
+        "options": {}
+      },
+      "id": "f79016ed-7483-415a-bc8d-6782adb2bc48",
+      "name": "Update Sheet - Unavailable",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [
+        912,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -848,
+        656
+      ],
+      "id": "50568ebc-cbd7-4bc2-a445-ce8ee4ea2567",
+      "name": "Google Sheets Trigger1",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "715qiaDmdxKv7eB4",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const row = $json;\n\n// Pull correct columns\nconst candidateEmail = row[\"Candidate Email\"];\nconst candidateName = row[\"Candidate Name\"];\nconst mentorEmail = row[\"Mentor Email\"];\nconst duration = Number(row[\"Duration\"]) || Number(row[\"AC\"]);\n\n// FIXED: correct key name\nconst dateTimeRaw = row[\"Interview DateTime\"];\n\n// --- Universal parser: Works for strings AND Excel serial numbers ---\nfunction convertToDate(input) {\n\n  // case 1 — Excel serial number (e.g., 46002)\n  if (typeof input === \"number\") {\n    const excelEpoch = new Date(1899, 11, 30);\n    return new Date(excelEpoch.getTime() + input * 24 * 60 * 60 * 1000);\n  }\n\n  // case 2 — proper string \"12/12/2025 13:00:00\"\n  if (typeof input === \"string\") {\n    const [datePart, timePart] = input.split(\" \");\n    const [day, month, year] = datePart.split(\"/\").map(Number);\n    const [hour, minute, second] = timePart.split(\":\").map(Number);\n    return new Date(year, month - 1, day, hour, minute, second);\n  }\n\n  throw new Error(\"Unsupported date format: \" + input);\n}\n\n// --- Parse now ---\nconst start = convertToDate(dateTimeRaw);\nconst end = new Date(start.getTime() + duration * 60000);\n\n// Validation\nif (isNaN(start.getTime())) {\n  throw new Error(\"Invalid date parsed: \" + dateTimeRaw);\n}\n\nreturn [\n  {\n    json: {\n      mentorEmail,\n      candidateEmail,\n      candidateName,\n      startISO: start.toISOString(),\n      endISO: end.toISOString(),\n      available: true,\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        656
+      ],
+      "id": "11f51eb9-2896-43f1-a907-8400d80e6d2d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "09a42a65-ff7b-41a8-b842-87349b807b79",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Selected",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -416,
+        656
+      ],
+      "id": "25e2dce7-95c5-4ae0-8237-a82b51c337b4",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "={{ $json.mentorEmail }}",
+          "mode": "id"
+        },
+        "limit": 10,
+        "timeMin": "={{ $json.startISO }}",
+        "timeMax": "={{ $json.endISO }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        656
+      ],
+      "id": "bb1e7b82-c60c-46df-b1ab-c7199e952a20",
+      "name": "Get many events",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "Ir9arrzXvuXvaj34",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n gives an empty array if no events clash\nconst events = $json.items || [];\n\n// If 0 events -> mentor is free\nconst available = events.length === 0;\n\nreturn [\n  {\n    json: {\n      ...$json,\n      available,\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        256,
+        656
+      ],
+      "id": "b47b218e-f971-409d-89c0-9141e54822c8",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Candidate Email": "={{ $('Get Row').item.json['Candidate Email'] }}",
+            "Booking Status": "={{ $json.available }}"
+          },
+          "matchingColumns": [
+            "Candidate Email"
+          ],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Name",
+              "displayName": "Candidate Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Email",
+              "displayName": "Candidate Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Candidate Phone",
+              "displayName": "Candidate Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate LinkedIn",
+              "displayName": "Candidate LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Designation",
+              "displayName": "Designation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Domain",
+              "displayName": "Candidate Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Institute to be mapped",
+              "displayName": "Institute to be mapped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video",
+              "displayName": "Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Reviewer",
+              "displayName": "Video Reviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Status",
+              "displayName": "Video Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview DateTime",
+              "displayName": "Interview DateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer",
+              "displayName": "Interviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Mentor Email",
+              "displayName": "Mentor Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Status",
+              "displayName": "Interview Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer/Ops Comments",
+              "displayName": "Interviewer/Ops Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intial Email",
+              "displayName": "Intial Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 1",
+              "displayName": "Veido Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 2",
+              "displayName": "Veido Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Email",
+              "displayName": "Interview Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Onbaording Email",
+              "displayName": "Onbaording Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Honororium",
+              "displayName": "Honororium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Rejection Email",
+              "displayName": "Rejection Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 1",
+              "displayName": "IM Email 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 2",
+              "displayName": "IM Email 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "QC",
+              "displayName": "QC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Duration",
+              "displayName": "Duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Booking Status",
+              "displayName": "Booking Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event ID",
+              "displayName": "Event ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meet Link",
+              "displayName": "Meet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        464
+      ],
+      "id": "4ef39cc7-6d14-4711-8872-a9a7db4bb5a8",
+      "name": "Append or update row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ueXp2MHJWLM8sSb2",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "subject": "Your Interview Is Scheduled with Masai School",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background:#f5f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f5f5f7; padding:30px 0;\">\n<tr>\n<td align=\"center\">\n\n<!-- MAIN CONTAINER -->\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff; border-radius:16px; padding:0;\">\n\n<!-- HEADER -->\n<tr>\n<td style=\"background:#C1121F; padding:25px 20px; text-align:center; color:white; font-size:24px; font-weight:bold; border-radius:16px 16px 0 0;\">\n  Interview Reminder – Masai School\n</td>\n</tr>\n\n<!-- CONTENT -->\n<tr>\n<td style=\"padding:30px; color:#333333; font-size:15px; line-height:1.6;\">\n\n  <p style=\"font-size:18px; color:#C1121F; font-weight:bold; margin:0 0 10px;\">\n    Dear {{ $('Get Row').item.json['Candidate Name'] }},\n  </p>\n\n  <p>\n    This is a reminder that your interview for the \n    <strong>{{ $('Get Row').item.json.Designation }}</strong> \n    role at Masai School has been successfully scheduled.\n  </p>\n\n  <!-- DETAILS BOX -->\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#FFECEC; border-left:6px solid #C1121F; border-radius:8px; margin:25px 0;\">\n    <tr>\n      <td style=\"padding:15px 20px; font-size:14px; color:#333333; line-height:1.6;\">\n        <strong>📅 Date & Time :</strong> {{ $('Get Row').item.json['Interview DateTime'] }}<br>\n        <strong>🎥 Mode:</strong> Online\n      </td>\n    </tr>\n  </table>\n\n  <p>\n    Please ensure that you join the interview on time and have a stable internet connection for a smooth experience.\n  </p>\n\n  <p>\n    If you face any issues or need to reschedule, kindly reply to this email at least 4 hours before the scheduled time.\n  </p>\n\n  <p>\n    We look forward to meeting you!<br>\n    <strong>— Team Masai</strong>\n  </p>\n\n</td>\n</tr>\n\n<!-- FOOTER -->\n<tr>\n<td style=\"text-align:center; padding:25px; font-size:12px; color:#777;\">\n  Masai School<br>\n  <a href=\"https://masaischool.com\" style=\"color:#C1121F; text-decoration:none;\">www.masaischool.com</a><br><br>\n  © 2025 Masai School. All rights reserved.\n</td>\n</tr>\n\n</table>\n<!-- END MAIN CONTAINER -->\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>\n",
+        "additionalFields": {}
+      },
+      "id": "88d7538f-5edd-449f-9e37-80d59744185a",
+      "name": "Email Candidate (Gmail)1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        656
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PH8pn2mE5Qq1NDfl",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Candidate Email'] }}",
+        "subject": "Appreciation for Your Interest in Joining Masai.",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background:#f5f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f5f5f7; padding:30px 0;\">\n<tr>\n<td align=\"center\">\n\n<!-- MAIN CONTAINER -->\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff; border-radius:16px; padding:0;\">\n\n<!-- HEADER -->\n<tr>\n<td style=\"background:#C1121F; padding:25px 20px; text-align:center; color:white; font-size:24px; font-weight:bold; border-radius:16px 16px 0 0;\">\n  Masai School Update\n</td>\n</tr>\n\n<!-- CONTENT -->\n<tr>\n<td style=\"padding:30px; color:#333333; font-size:15px; line-height:1.6;\">\n\n  <p style=\"font-size:18px; color:#C1121F; font-weight:bold; margin:0 0 10px;\">\n    Dear {{ $('Google Sheets Trigger').item.json['Candidate Name'] }},\n  </p>\n\n  <p>Thank you for applying for the <strong>{{ $('Google Sheets Trigger').item.json.Designation }}</strong> role at Masai School.</p>\n\n  <p>We truly appreciate the time and effort you invested in the process. After carefully reviewing your application, we regret to inform you that we will not be moving forward with your profile at this time.</p>\n\n  <p>This decision was not easy, as we received applications from many talented individuals. While we’re unable to proceed right now, we encourage you to apply again in the future if you find a role that matches your skills and interests.</p>\n\n  <p>We genuinely wish you the very best in your career journey ahead.<br>\n  <strong>— The Masai Team</strong></p>\n\n</td>\n</tr>\n\n<!-- FOOTER -->\n<tr>\n<td style=\"text-align:center; padding:25px; font-size:12px; color:#777;\">\n  Masai School<br>\n  <a href=\"https://masaischool.com\" style=\"color:#C1121F; text-decoration:none;\">www.masaischool.com</a><br><br>\n  © 2025 Masai School. All rights reserved.\n</td>\n</tr>\n\n</table>\n<!-- END MAIN CONTAINER -->\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        848
+      ],
+      "id": "575c4e33-8567-4841-85e1-33ad6087338c",
+      "name": "Send a message2",
+      "webhookId": "b1eb289b-39b2-4fbf-ae80-74ca2ac80e61",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "F5OjTx5Bwd3QrUoI",
+          "name": "Gmail account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger1').item.json['Candidate Email'] }}",
+        "subject": "Your Interview Is Scheduled with Masai School",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"margin:0; padding:0; background:#f5f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#f5f5f7; padding:30px 0;\">\n<tr>\n<td align=\"center\">\n\n<!-- MAIN CONTAINER -->\n<table width=\"650\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff; border-radius:16px; padding:0;\">\n\n<!-- HEADER -->\n<tr>\n<td style=\"background:#C1121F; padding:25px 20px; text-align:center; color:white; font-size:24px; font-weight:bold; border-radius:16px 16px 0 0;\">\n  Interview Reminder – Masai School\n</td>\n</tr>\n\n<!-- CONTENT -->\n<tr>\n<td style=\"padding:30px; color:#333333; font-size:15px; line-height:1.6;\">\n\n  <p style=\"font-size:18px; color:#C1121F; font-weight:bold; margin:0 0 10px;\">\n    Dear {{ $('Get Row').item.json['Candidate Name'] }},\n  </p>\n\n  <p>\n    This is a reminder that your interview for the \n    <strong>{{ $('Get Row').item.json.Designation }}</strong> \n    role at Masai School has been successfully scheduled.\n  </p>\n\n  <!-- DETAILS BOX -->\n  <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#FFECEC; border-left:6px solid #C1121F; border-radius:8px; margin:25px 0;\">\n    <tr>\n      <td style=\"padding:15px 20px; font-size:14px; color:#333333; line-height:1.6;\">\n        <strong>📅 Date & Time :</strong> {{ $('Get Row').item.json['Interview DateTime'] }}<br>\n        <strong>🎥 Mode:</strong> Online\n      </td>\n    </tr>\n  </table>\n\n  <p>\n    Please ensure that you join the interview on time and have a stable internet connection for a smooth experience.\n  </p>\n\n  <p>\n    If you face any issues or need to reschedule, kindly reply to this email at least 4 hours before the scheduled time.\n  </p>\n\n  <p>\n    We look forward to meeting you!<br>\n    <strong>— Team Masai</strong>\n  </p>\n\n</td>\n</tr>\n\n<!-- FOOTER -->\n<tr>\n<td style=\"text-align:center; padding:25px; font-size:12px; color:#777;\">\n  Masai School<br>\n  <a href=\"https://masaischool.com\" style=\"color:#C1121F; text-decoration:none;\">www.masaischool.com</a><br><br>\n  © 2025 Masai School. All rights reserved.\n</td>\n</tr>\n\n</table>\n<!-- END MAIN CONTAINER -->\n\n</td>\n</tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        464
+      ],
+      "id": "ef3f12d3-9f5a-47f5-95a8-9ff3ea49e186",
+      "name": "Send a message3",
+      "webhookId": "0062985c-a899-4d8e-ab58-fe930505fcbd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "F5OjTx5Bwd3QrUoI",
+          "name": "Gmail account 9"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw",
+          "mode": "list",
+          "cachedResultName": "Interview Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1t_NFOkzw2tUjq6xvQzVygL3kuSentSPsTjJ4jPwa0iw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Booking Status": "={{ $('Append or update row in sheet2').item.json['Booking Status'] }}",
+            "Candidate Email": "={{ $('Append or update row in sheet2').item.json['Candidate Email'] }}"
+          },
+          "matchingColumns": [
+            "Candidate Email"
+          ],
+          "schema": [
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Name",
+              "displayName": "Candidate Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Email",
+              "displayName": "Candidate Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Candidate Phone",
+              "displayName": "Candidate Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate LinkedIn",
+              "displayName": "Candidate LinkedIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Designation",
+              "displayName": "Designation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Candidate Domain",
+              "displayName": "Candidate Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Institute to be mapped",
+              "displayName": "Institute to be mapped",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video",
+              "displayName": "Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Reviewer",
+              "displayName": "Video Reviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Video Status",
+              "displayName": "Video Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview DateTime",
+              "displayName": "Interview DateTime",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meeting Link",
+              "displayName": "Meeting Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer",
+              "displayName": "Interviewer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Mentor Email",
+              "displayName": "Mentor Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Status",
+              "displayName": "Interview Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interviewer/Ops Comments",
+              "displayName": "Interviewer/Ops Comments",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Intial Email",
+              "displayName": "Intial Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 1",
+              "displayName": "Veido Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Veido Reminder 2",
+              "displayName": "Veido Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Interview Email",
+              "displayName": "Interview Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Onbaording Email",
+              "displayName": "Onbaording Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Honororium",
+              "displayName": "Honororium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Rejection Email",
+              "displayName": "Rejection Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 1",
+              "displayName": "IM Email 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "IM Email 2",
+              "displayName": "IM Email 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "QC",
+              "displayName": "QC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Duration",
+              "displayName": "Duration",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Booking Status",
+              "displayName": "Booking Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event ID",
+              "displayName": "Event ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Meet Link",
+              "displayName": "Meet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        464
+      ],
+      "id": "e37cf56a-244a-41af-aead-a28e902577ec",
+      "name": "Append or update row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ueXp2MHJWLM8sSb2",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "={{ $('Google Sheets Trigger1').item.json['Mentor Email'] }}",
+          "mode": "id",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "options": {
+          "timezone": {
+            "__rl": true,
+            "value": "Asia/Kolkata",
+            "mode": "list",
+            "cachedResultName": "Asia/Kolkata"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        656
+      ],
+      "id": "99f57854-4acd-4fad-b98f-e9556e2994ad",
+      "name": "Get availability in a calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "Ir9arrzXvuXvaj34",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Row": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Available?": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get availability in a calendar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Sheet - Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Get many events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "IF Available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet - Unavailable": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message3": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get availability in a calendar": {
+      "main": [
+        [
+          {
+            "node": "Email Candidate (Gmail)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "29713c43-34e1-41fe-a070-03f2cec78e6e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5abe11c526582f57830f51c10e2ebcb6da2429bc3e7b57bb3f8393da1053fb4b"
+  },
+  "id": "2z8du3XUTY1yXDsS",
+  "tags": [
+    {
+      "updatedAt": "2025-11-27T09:05:58.865Z",
+      "createdAt": "2025-11-27T09:05:58.865Z",
+      "id": "P5vrCbM6fQBTgw7v",
+      "name": "test"
+    }
+  ]
+}
